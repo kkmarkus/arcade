@@ -17,13 +17,23 @@ module Arcade
         @io = io
         @threaded = threaded
         @pending = []
+        @resto = ''.b # sequência de escape que chegou pela metade
         @raw_queue = Thread::Queue.new
         start_reader if @threaded
       end
 
       # Devolve todos os eventos acumulados desde a última chamada.
+      # Uma sequência partida entre duas leituras (ex.: "\e" e depois "[B") é juntada;
+      # se nada mais chegar, o "\e" pendente vira Esc na leitura seguinte.
       def poll
-        @pending.concat(KeyParser.parse(read_available))
+        lido = read_available
+        if lido.empty?
+          @pending.concat(KeyParser.parse(@resto))
+          @resto = ''.b
+        else
+          eventos, @resto = KeyParser.parse_partial(@resto + lido.b)
+          @pending.concat(eventos)
+        end
         events = @pending
         @pending = []
         events

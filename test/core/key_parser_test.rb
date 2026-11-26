@@ -42,6 +42,15 @@ class KeyParserTest < Minitest::Test
     assert_equal %w[x], names("\e[15~x")
   end
 
+  def test_parse_partial_guarda_inicio_de_sequencia
+    eventos, resto = P.parse_partial("a\e[")
+    assert_equal %w[a], eventos.map(&:to_s)
+    assert_equal "\e[".b, resto
+    eventos, resto = P.parse_partial("\e[Ab")
+    assert_equal %w[up b], eventos.map(&:to_s)
+    assert_empty resto
+  end
+
   def test_helpers_de_key
     key = P.parse('p').first
     assert key.char?('P')

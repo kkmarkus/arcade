@@ -135,6 +135,38 @@ class InputTest < Minitest::Test
     w&.close
   end
 
+  def test_seta_partida_entre_duas_leituras
+    r, w = IO.pipe
+    input = Arcade::Core::Input.new(io: r, threaded: false)
+    w.write("\e")
+    w.flush
+    assert_empty input.poll, 'ainda pode ser o começo de uma seta'
+    w.write('[B')
+    w.flush
+    assert_equal %w[down], input.poll.map(&:to_s)
+    w.write("x\e[1;")
+    w.flush
+    assert_equal %w[x], input.poll.map(&:to_s)
+    w.write('5A')
+    w.flush
+    assert_empty input.poll, 'CSI com modificador desconhecido é descartado inteiro'
+  ensure
+    r&.close
+    w&.close
+  end
+
+  def test_esc_sozinho_sai_na_leitura_seguinte
+    r, w = IO.pipe
+    input = Arcade::Core::Input.new(io: r, threaded: false)
+    w.write("\e")
+    w.flush
+    assert_empty input.poll
+    assert_equal %w[esc], input.poll.map(&:to_s)
+  ensure
+    r&.close
+    w&.close
+  end
+
   def test_modo_thread_usado_no_windows
     r, w = IO.pipe
     def r.getch = getc

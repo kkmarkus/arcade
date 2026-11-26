@@ -37,7 +37,20 @@ module Arcade
         "\x03" => :interrupt
       }.freeze
 
+      # Início de sequência que ainda pode continuar na próxima leitura ("\e", "\e[", "\e[1;", "\eO", 0xE0).
+      INCOMPLETO = /(?:\e(?:\[[0-9;]*|O)?|[\xE0\x00])\z/n
+
       module_function
+
+      # Separa um final incompleto para ser completado na próxima leitura.
+      # Retorna [eventos, resto].
+      def parse_partial(data)
+        bytes = data.b
+        m = bytes.match(INCOMPLETO)
+        return [parse(bytes), ''.b] unless m
+
+        [parse(bytes.byteslice(0, m.begin(0))), m[0]]
+      end
 
       def parse(data)
         bytes = data.b
