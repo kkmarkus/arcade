@@ -79,6 +79,29 @@ Arcade::UI::I18n.registrar(
     limite_diario_atingido: 'Limite diário de %<limite>d gems em jogos de habilidade atingido.',
     dois_jogadores_sem_gems: 'Modo 2 jogadores não vale gems nem ranking.',
     streak_agora: 'Vitórias seguidas: %<n>d',
-    posicao_ranking: 'Você está em #%<pos>d no ranking deste jogo!'
+    posicao_ranking: 'Você está em #%<pos>d no ranking deste jogo!',
+
+    # Jogos: comum
+    pausado: 'PAUSADO — P para continuar',
+    mover: 'mover',
+    pausar: 'pausar',
+    apagar: 'apagar',
+    continuar_enter: 'Pressione qualquer tecla para continuar.',
+
+    # Cobrinha
+    cobrinha_titulo: 'Cobrinha · maçãs: %<macas>d (meta %<meta>d)',
+    cobrinha_bateu: 'Bateu! Fim de jogo',
+    cobrinha_lotou: 'Você encheu a grade inteira!',
+
+    # Quina
+    quina_titulo: 'Quina · tentativas restantes: %<restantes>d',
+    chutar: 'chutar',
+    quina_curta: 'A palavra precisa ter 5 letras.',
+    quina_desconhecida: 'Essa palavra não está no dicionário.',
+    quina_acertou: 'Acertou em %<n>d tentativa(s)!',
+    quina_era: 'Não foi dessa vez. A palavra era %<palavra>s.',
+    quina_certa: 'lugar certo',
+    quina_presente: 'em outro lugar',
+    quina_ausente: 'não está na palavra'
   }
 )

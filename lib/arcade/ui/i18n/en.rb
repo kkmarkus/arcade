@@ -73,6 +73,30 @@ Arcade::UI::I18n.registrar(
     limite_diario_atingido: 'Daily limit of %<limite>d gems from skill games reached.',
     dois_jogadores_sem_gems: '2-player mode gives no gems or ranking.',
     streak_agora: 'Win streak: %<n>d',
-    posicao_ranking: 'You are #%<pos>d in this game\'s ranking!'
+    posicao_ranking: 'You are #%<pos>d in this game\'s ranking!',
+
+    pausado: 'PAUSED — P to resume',
+    mover: 'move',
+    pausar: 'pause',
+    apagar: 'erase',
+    continuar_enter: 'Press any key to continue.',
+
+    cobrinha_titulo: 'Snake · apples: %<macas>d (goal %<meta>d)',
+    cobrinha_bateu: 'Crash! Game over',
+    cobrinha_lotou: 'You filled the whole board!',
+    descricao_cobrinha: 'Eat the apples, grow and avoid walls and yourself. ' \
+                        'Gets faster every 4 apples. Arrows or WASD; P pauses.',
+
+    quina_titulo: 'Quina · guesses left: %<restantes>d',
+    chutar: 'guess',
+    quina_curta: 'The word must have 5 letters.',
+    quina_desconhecida: 'That word is not in the dictionary.',
+    quina_acertou: 'Got it in %<n>d guess(es)!',
+    quina_era: 'Not this time. The word was %<palavra>s.',
+    quina_certa: 'right spot',
+    quina_presente: 'elsewhere in the word',
+    quina_ausente: 'not in the word',
+    descricao_quina: 'Find the 5-letter Portuguese word in up to 6 guesses. ' \
+                     '[A] = right spot, (A) = in the word elsewhere. Accents do not matter.'
   }
 )

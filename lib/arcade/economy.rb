@@ -15,6 +15,17 @@ module Arcade
     # Teto de gems ganhas por dia somando todos os jogos de habilidade.
     LIMITE_DIARIO_HABILIDADE = 600
 
+    # --- Cobrinha (Snake) ---------------------------------------------------
+    # Gems por maçã comida; a partida conta como vitória a partir da meta.
+    COBRINHA = { gems_por_ponto: 2, meta_vitoria: 10 }.freeze
+
+    # --- Quina (palavra de 5 letras) -----------------------------------------------
+    # Prêmio e pontos de ranking pelo número de tentativas usadas para acertar.
+    QUINA = {
+      gems: { 1 => 80, 2 => 60, 3 => 45, 4 => 35, 5 => 25, 6 => 15 }.freeze,
+      pontos: { 1 => 600, 2 => 500, 3 => 400, 4 => 300, 5 => 200, 6 => 100 }.freeze
+    }.freeze
+
     # Resultado final de uma partida/aposta, já com streak e limite aplicados.
     Recompensa = Data.define(
       :jogo, :modo, :tipo, :pontos, :vitoria, :gems_base, :multiplicador, :gems,
@@ -24,6 +35,17 @@ module Arcade
     end
 
     module_function
+
+    def premio_cobrinha(macas)
+      { gems: macas * COBRINHA[:gems_por_ponto], pontos: macas, vitoria: macas >= COBRINHA[:meta_vitoria] }
+    end
+
+    # tentativas: 1..6 quando acertou, nil quando não acertou.
+    def premio_quina(tentativas)
+      return { gems: 0, pontos: 0, vitoria: false } if tentativas.nil?
+
+      { gems: QUINA[:gems].fetch(tentativas), pontos: QUINA[:pontos].fetch(tentativas), vitoria: true }
+    end
 
     def multiplicador_streak(streak)
       return 1.0 if streak <= 0
