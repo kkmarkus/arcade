@@ -1,0 +1,40 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - 'vendor/**/*'
+    - '.omc/**/*'
+
+# Código e comentários em português: acentos são esperados.
+Style/AsciiComments:
+  Enabled: false
+Style/Documentation:
+  Enabled: false
+Naming/MethodParameterName:
+  AllowedNames: [x, y, w, h, c, g, e, i, n, s, id, io, dt, dx, dy, cx, cy, to, a, b, r, k, v, f, p]
+Naming/PredicateMethod:
+  Enabled: false
+
+# Jogos e telas têm métodos de desenho naturalmente longos.
+Metrics/MethodLength:
+  Max: 30
+Metrics/AbcSize:
+  Max: 60
+Metrics/ClassLength:
+  Max: 250
+Metrics/ModuleLength:
+  Max: 250
+Metrics/CyclomaticComplexity:
+  Max: 14
+Metrics/PerceivedComplexity:
+  Max: 14
+Metrics/ParameterLists:
+  Max: 8
+  CountKeywordArgs: false
+Metrics/BlockLength:
+  Exclude:
+    - 'test/**/*'
+    - '*.gemspec'
+Layout/LineLength:
+  Max: 120
