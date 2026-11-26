@@ -104,6 +104,16 @@ module Arcade
         Economy::BONUS_DIARIO
       end
 
+      # Desconta a aposta e grava imediatamente (antes de revelar o resultado).
+      def apostar!(perfil, valor)
+        raise ArgumentError, 'aposta inválida' unless valor.is_a?(Integer) && valor.positive?
+        raise SaldoInsuficienteError, 'saldo insuficiente' if valor > perfil.gems
+
+        perfil.raw['gems'] = perfil.gems - valor
+        salvar
+        valor
+      end
+
       # Calcula (uma vez) e aplica a recompensa de uma partida. Devolve a Recompensa.
       def registrar_partida(perfil, info, resultado, modo: :solo)
         recompensa = Economy.liquidar(info: info, resultado: resultado, modo: modo,
@@ -145,7 +155,8 @@ module Arcade
         s['vitorias'] += 1 if rec.vitoria
         s['melhor'] = [s['melhor'], rec.pontos].max
         s['pontos_total'] += rec.pontos
-        s['gems'] += rec.gems
+        # Em apostas, rec.gems é o retorno bruto: a estatística guarda o saldo líquido.
+        s['gems'] += rec.gems - rec.stats[:aposta].to_i
         (rec.stats[:extras] || {}).each { |k, v| s[k.to_s] = s[k.to_s].to_i + v.to_i }
       end
     end

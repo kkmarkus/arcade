@@ -23,14 +23,17 @@ module Arcade
         @manager.push(first_scene)
         @terminal.session { main_loop }
       rescue Interrupt
-        nil
+        @manager.encerrar
       ensure
         @input.close
       end
 
       # Um passo do loop (público para testes de integração).
       def step(events, ticks: 1)
-        return :quit if events.any? { |e| e.key == :interrupt }
+        if events.any? { |e| e.key == :interrupt }
+          @manager.encerrar
+          return :quit
+        end
 
         check_resize
         ticks.times do |i|

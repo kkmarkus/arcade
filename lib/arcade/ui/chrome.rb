@@ -9,13 +9,14 @@ module Arcade
     module Chrome
       module_function
 
-      def header(view, ctx, title)
+      # `gems:` permite mostrar outro saldo (ex.: o de antes do giro, para não revelar o resultado).
+      def header(view, ctx, title, gems: nil)
         theme = ctx.theme
         view.write(1, 0, 'ARCADE', theme[:titulo])
         view.write(8, 0, "· #{title}", theme[:sutil])
         perfil = ctx.perfil_atual
         if perfil
-          right = "#{perfil.nome}  💎 #{perfil.gems}"
+          right = "#{perfil.nome}  💎 #{gems || perfil.gems}"
           view.write(view.width - Text.width(right) - 1, 0, right, theme[:gema])
         end
         view.write(0, 1, '─' * view.width, theme[:borda])

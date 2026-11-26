@@ -61,6 +61,15 @@ module Arcade
       # Resultado ao abandonar a partida no meio (conta como derrota, sem gems).
       def abandon_result = { gems: 0, pontos: 0, stats: { vitoria: false, abandonou: true } }
 
+      # Texto do aviso antes de sair com Esc (nil = sai sem perguntar).
+      def aviso_saida = t(:sair_partida_texto)
+
+      # Chamado ao confirmar a saída (ou no Ctrl+C): jogos de aposta liquidam o que já é garantido.
+      def sair! = nil
+
+      # Resultado a gravar depois de sair!; jogos de aposta devolvem nil (já liquidaram).
+      def resultado_saida = abandon_result
+
       def dirty? = @dirty
       def invalidate! = (@dirty = true)
       def clean! = (@dirty = false)

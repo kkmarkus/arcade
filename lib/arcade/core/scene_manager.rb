@@ -40,6 +40,12 @@ module Arcade
         @dirty = true
       end
 
+      # Avisa todas as cenas (do topo para a base) que o programa vai fechar.
+      def encerrar
+        @stack.reverse_each { |s| s.ao_encerrar if s.respond_to?(:ao_encerrar) }
+        clear
+      end
+
       def clear
         @stack.clear
         @dirty = true
