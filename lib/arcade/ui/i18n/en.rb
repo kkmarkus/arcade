@@ -97,6 +97,72 @@ Arcade::UI::I18n.registrar(
     quina_presente: 'elsewhere in the word',
     quina_ausente: 'not in the word',
     descricao_quina: 'Find the 5-letter Portuguese word in up to 6 guesses. ' \
-                     '[A] = right spot, (A) = in the word elsewhere. Accents do not matter.'
+                     '[A] = right spot, (A) = in the word elsewhere. Accents do not matter.',
+
+    saldo_insuficiente: 'Not enough gems',
+    saldo_insuficiente_texto: 'The minimum bet is %<min>d gems. Play the skill games ' \
+                              'or come back tomorrow for the daily bonus.',
+    saldo_insuficiente_aposta: 'Not enough gems to bet %<aposta>d.',
+    resumo_sessao: 'Session summary',
+    resumo_sessao_texto: '%<rodadas>d round(s) · bet %<apostado>d · returned %<retorno>d · net %<liquido>s gems',
+    facil: 'Easy',
+    medio: 'Medium',
+    impossivel: 'Impossible',
+
+    velha_modo: 'How do you want to play?',
+    velha_contra_ia: 'Against the computer',
+    velha_dois_jogadores: '2 players (no gems or ranking)',
+    velha_dificuldade: 'Choose the difficulty',
+    velha_titulo_ia: 'Tic-tac-toe · vs computer (%<nivel>s)',
+    velha_titulo_dois: 'Tic-tac-toe · 2 players',
+    velha_digitada: 'Cell:',
+    velha_empate: "It's a draw!",
+    velha_venceu: 'Player %<quem>s wins!',
+    velha_voce_venceu: 'You win!',
+    velha_computador_venceu: 'The computer wins.',
+    velha_pensando: 'The computer is thinking…',
+    velha_vez: "%<quem>s's turn",
+    descricao_jogo_da_velha: 'Three in a row wins. Play the computer (easy, medium or impossible) ' \
+                             'or a friend. Arrows + Enter, or type the cell, e.g. B2.',
+
+    caca_niquel_trocar_aposta: 'bet',
+    caca_niquel_girar: 'spin',
+    caca_niquel_ganhou: 'You won 💎 %<gems>d!',
+    caca_niquel_perdeu: 'Not this time.',
+    caca_niquel_rolos: 'Reels',
+    caca_niquel_aposta: 'Bet:',
+    caca_niquel_saldo_sessao: 'This session: %<liquido>s gems in %<rodadas>d round(s)',
+    caca_niquel_pagamentos: 'Payouts',
+    caca_niquel_qualquer: 'anywhere',
+    caca_niquel_rtp: 'Average return: %<rtp>s%%',
+    descricao_caca_niquel: 'Three reels, bets of 10, 50 or 100 gems. The payout table is shown ' \
+                           "next to the reels, with the machine's real average return.",
+
+    vinte_e_um_sair_jogando: 'A hand is in progress: you lose your %<aposta>d gem bet.',
+    vinte_e_um_sair_dobro: 'You take the %<retorno>d gems already won and leave.',
+    vinte_e_um_dealer: 'Dealer',
+    vinte_e_um_voce: 'You',
+    vinte_e_um_vitoria: 'You win! Guaranteed return: %<retorno>d gems.',
+    vinte_e_um_blackjack: 'Blackjack! Guaranteed return: %<retorno>d gems.',
+    vinte_e_um_oferta_dobro: 'Double or Nothing? S = risk it all, N = take it.',
+    vinte_e_um_dobro_ganhou: 'Doubled! You got %<retorno>d gems.',
+    vinte_e_um_dobro_perdeu: 'You lost the Double or Nothing.',
+    vinte_e_um_empate: 'Push: your bet was returned.',
+    vinte_e_um_estourou: 'Bust! Over 21.',
+    vinte_e_um_perdeu: 'The dealer wins.',
+    vinte_e_um_recebeu: 'You got %<retorno>d gems.',
+    vinte_e_um_pedir: 'hit',
+    vinte_e_um_parar: 'stand',
+    vinte_e_um_arriscar: 'risk',
+    vinte_e_um_receber: 'take',
+    vinte_e_um_distribuir: 'deal',
+    vinte_e_um_regras: 'Rules',
+    vinte_e_um_paga: '%<quando>s pays %<razao>s',
+    vinte_e_um_vitoria_rotulo: 'Win',
+    vinte_e_um_paga_empate: 'Push returns the bet',
+    vinte_e_um_dealer_para: 'Dealer stands on %<n>d',
+    vinte_e_um_dobro_chance: 'Double or Nothing: %<pct>d%%',
+    descricao_vinte_e_um: 'Get closer to 21 than the dealer without going over. 52-card deck, ' \
+                          'Ace is 1 or 11, dealer stands on 17. Won? Risk it all on Double or Nothing.'
   }
 )

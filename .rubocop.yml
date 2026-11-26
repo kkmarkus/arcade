@@ -12,7 +12,7 @@ Style/AsciiComments:
 Style/Documentation:
   Enabled: false
 Naming/MethodParameterName:
-  AllowedNames: [x, y, x0, y0, ox, oy, w, h, c, g, e, i, n, s, id, io, dt, dx, dy, cx, cy, to, a, b, r, k, v, f, p]
+  AllowedNames: [x, y, x0, y0, ox, oy, eu, w, h, c, g, e, i, n, s, id, io, dt, dx, dy, cx, cy, to, a, b, r, k, v, f, p]
 Naming/PredicateMethod:
   Enabled: false
 

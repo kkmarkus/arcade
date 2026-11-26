@@ -102,6 +102,70 @@ Arcade::UI::I18n.registrar(
     quina_era: 'Não foi dessa vez. A palavra era %<palavra>s.',
     quina_certa: 'lugar certo',
     quina_presente: 'em outro lugar',
-    quina_ausente: 'não está na palavra'
+    quina_ausente: 'não está na palavra',
+
+    # Apostas (comum)
+    saldo_insuficiente: 'Saldo insuficiente',
+    saldo_insuficiente_texto: 'A menor aposta é de %<min>d gems. Jogue os jogos de habilidade ' \
+                              'ou volte amanhã pelo bônus diário.',
+    saldo_insuficiente_aposta: 'Saldo insuficiente para apostar %<aposta>d gems.',
+    resumo_sessao: 'Resumo da sessão',
+    resumo_sessao_texto: '%<rodadas>d rodada(s) · apostado %<apostado>d · retorno %<retorno>d · saldo %<liquido>s gems',
+    facil: 'Fácil',
+    medio: 'Médio',
+    impossivel: 'Impossível',
+
+    # Jogo da Velha
+    velha_modo: 'Como você quer jogar?',
+    velha_contra_ia: 'Contra o computador',
+    velha_dois_jogadores: '2 jogadores (não vale gems nem ranking)',
+    velha_dificuldade: 'Escolha a dificuldade',
+    velha_titulo_ia: 'Jogo da Velha · contra o computador (%<nivel>s)',
+    velha_titulo_dois: 'Jogo da Velha · 2 jogadores',
+    velha_digitada: 'Casa:',
+    velha_empate: 'Deu velha! Empate.',
+    velha_venceu: 'O jogador %<quem>s venceu!',
+    velha_voce_venceu: 'Você venceu!',
+    velha_computador_venceu: 'O computador venceu.',
+    velha_pensando: 'O computador está pensando…',
+    velha_vez: 'Vez do %<quem>s',
+
+    # Caça-Níquel
+    caca_niquel_trocar_aposta: 'aposta',
+    caca_niquel_girar: 'girar',
+    caca_niquel_ganhou: 'Você ganhou 💎 %<gems>d!',
+    caca_niquel_perdeu: 'Não foi dessa vez.',
+    caca_niquel_rolos: 'Rolos',
+    caca_niquel_aposta: 'Aposta:',
+    caca_niquel_saldo_sessao: 'Nesta sessão: %<liquido>s gems em %<rodadas>d rodada(s)',
+    caca_niquel_pagamentos: 'Pagamentos',
+    caca_niquel_qualquer: 'em qualquer lugar',
+    caca_niquel_rtp: 'Retorno médio: %<rtp>s%%',
+
+    # Vinte e Um
+    vinte_e_um_sair_jogando: 'A mão está em andamento: você perde a aposta de %<aposta>d gems.',
+    vinte_e_um_sair_dobro: 'Você recebe os %<retorno>d gems já garantidos e sai.',
+    vinte_e_um_dealer: 'Dealer',
+    vinte_e_um_voce: 'Você',
+    vinte_e_um_vitoria: 'Você venceu! Retorno garantido: %<retorno>d gems.',
+    vinte_e_um_blackjack: 'Blackjack! Retorno garantido: %<retorno>d gems.',
+    vinte_e_um_oferta_dobro: 'Double or Nothing? S = arriscar tudo, N = receber.',
+    vinte_e_um_dobro_ganhou: 'Dobrou! Você recebeu %<retorno>d gems.',
+    vinte_e_um_dobro_perdeu: 'Perdeu o Double or Nothing.',
+    vinte_e_um_empate: 'Empate: sua aposta foi devolvida.',
+    vinte_e_um_estourou: 'Estourou! Passou de 21.',
+    vinte_e_um_perdeu: 'O dealer venceu.',
+    vinte_e_um_recebeu: 'Você recebeu %<retorno>d gems.',
+    vinte_e_um_pedir: 'pedir',
+    vinte_e_um_parar: 'parar',
+    vinte_e_um_arriscar: 'arriscar',
+    vinte_e_um_receber: 'receber',
+    vinte_e_um_distribuir: 'dar cartas',
+    vinte_e_um_regras: 'Regras',
+    vinte_e_um_paga: '%<quando>s paga %<razao>s',
+    vinte_e_um_vitoria_rotulo: 'Vitória',
+    vinte_e_um_paga_empate: 'Empate devolve a aposta',
+    vinte_e_um_dealer_para: 'Dealer para no %<n>d',
+    vinte_e_um_dobro_chance: 'Double or Nothing: %<pct>d%%'
   }
 )

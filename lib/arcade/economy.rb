@@ -26,6 +26,53 @@ module Arcade
       pontos: { 1 => 600, 2 => 500, 3 => 400, 4 => 300, 5 => 200, 6 => 100 }.freeze
     }.freeze
 
+    # --- Jogo da Velha ------------------------------------------------------
+    # Gems e pontos contra a IA, por dificuldade. Contra o "impossível" só dá para empatar.
+    VELHA = {
+      vitoria: { facil: 8, medio: 25, impossivel: 0 }.freeze,
+      empate: { facil: 2, medio: 8, impossivel: 20 }.freeze,
+      pontos: { facil: 1, medio: 3, impossivel: 5 }.freeze
+    }.freeze
+
+    # === Jogos de aposta ====================================================
+    # O jogador paga a aposta antes (Banco#apostar!) e recebe o RETORNO bruto no fim.
+    # RTP = retorno médio / aposta. Provado em test/economy/rtp_test.rb (1.000.000 de rodadas).
+
+    # --- Caça-Níquel --------------------------------------------------------
+    APOSTAS_CACA_NIQUEL = [10, 50, 100].freeze
+
+    # Os três rolos usam a mesma faixa com estes pesos (soma 27).
+    SIMBOLOS_CACA_NIQUEL = [
+      { id: :cereja, emoji: '🍒', peso: 7 },
+      { id: :limao, emoji: '🍋', peso: 6 },
+      { id: :uva, emoji: '🍇', peso: 5 },
+      { id: :sino, emoji: '🔔', peso: 4 },
+      { id: :estrela, emoji: '⭐', peso: 3 },
+      { id: :diamante, emoji: '💎', peso: 2 }
+    ].freeze
+
+    # Tabela de pagamentos (multiplicador da aposta). A tela mostra exatamente esta lista.
+    # A primeira regra que casar vale. RTP exato = 6230/6561 ≈ 94,96%.
+    PAGAMENTOS_CACA_NIQUEL = [
+      { tipo: :tres, simbolo: :diamante, mult: 80 },
+      { tipo: :tres, simbolo: :estrela, mult: 40 },
+      { tipo: :tres, simbolo: :sino, mult: 30 },
+      { tipo: :tres, simbolo: :uva, mult: 20 },
+      { tipo: :tres, simbolo: :limao, mult: 15 },
+      { tipo: :tres, simbolo: :cereja, mult: 10 },
+      { tipo: :duas, simbolo: :cereja, mult: 2 }
+    ].freeze
+
+    # --- Vinte e Um ---------------------------------------------------------
+    APOSTAS_VINTE_E_UM = [10, 50, 100].freeze
+    VINTE_E_UM = {
+      # retorno bruto em múltiplos da aposta
+      retorno: { blackjack: Rational(21, 10), vitoria: 2, empate: 1, derrota: 0 }.freeze, # blackjack paga 11:10
+      dealer_para_em: 17, # dealer para em qualquer 17 (inclusive com Ás valendo 11)
+      # Double or Nothing: depois de ganhar, arrisca o retorno inteiro numa chance de dobrar.
+      dobro_ou_nada_chance: Rational(12, 25) # 48%
+    }.freeze
+
     # Resultado final de uma partida/aposta, já com streak e limite aplicados.
     Recompensa = Data.define(
       :jogo, :modo, :tipo, :pontos, :vitoria, :gems_base, :multiplicador, :gems,
@@ -47,6 +94,59 @@ module Arcade
       { gems: QUINA[:gems].fetch(tentativas), pontos: QUINA[:pontos].fetch(tentativas), vitoria: true }
     end
 
+    def premio_velha(desfecho, dificuldade)
+      return { gems: 0, pontos: 0, vitoria: false } if desfecho == :derrota
+
+      tabela = desfecho == :vitoria ? VELHA[:vitoria] : VELHA[:empate]
+      pontos = desfecho == :vitoria ? VELHA[:pontos].fetch(dificuldade) * 2 : VELHA[:pontos].fetch(dificuldade)
+      { gems: tabela.fetch(dificuldade), pontos: pontos, vitoria: desfecho == :vitoria }
+    end
+
+    # Sorteia os três símbolos do Caça-Níquel pelos pesos.
+    def caca_niquel_sortear(rng)
+      total = SIMBOLOS_CACA_NIQUEL.sum { |s| s[:peso] }
+      Array.new(3) do
+        n = rng.rand(total)
+        SIMBOLOS_CACA_NIQUEL.find { |s| (n -= s[:peso]).negative? }[:id]
+      end
+    end
+
+    # Regra da tabela que casa com os rolos (ou nil).
+    def caca_niquel_regra(rolos)
+      PAGAMENTOS_CACA_NIQUEL.find do |r|
+        case r[:tipo]
+        when :tres then rolos.all?(r[:simbolo])
+        when :duas then rolos.count(r[:simbolo]) == 2
+        end
+      end
+    end
+
+    def caca_niquel_retorno(rolos, aposta)
+      regra = caca_niquel_regra(rolos)
+      regra ? aposta * regra[:mult] : 0
+    end
+
+    # RTP exato por enumeração de todas as combinações ponderadas.
+    def caca_niquel_rtp_exato
+      total = SIMBOLOS_CACA_NIQUEL.sum { |s| s[:peso] }
+      SIMBOLOS_CACA_NIQUEL.repeated_permutation(3).sum do |combo|
+        prob = combo.map { |s| Rational(s[:peso], total) }.reduce(:*)
+        regra = caca_niquel_regra(combo.map { |s| s[:id] })
+        regra ? prob * regra[:mult] : 0
+      end
+    end
+
+    def vinte_e_um_retorno(desfecho, aposta)
+      (VINTE_E_UM[:retorno].fetch(desfecho) * aposta).floor
+    end
+
+    # Double or Nothing: devolve [ganhou?, novo_retorno].
+    def dobro_ou_nada(retorno, rng)
+      chance = VINTE_E_UM[:dobro_ou_nada_chance]
+      ganhou = rng.rand < chance
+      [ganhou, ganhou ? retorno * 2 : 0]
+    end
+
     def multiplicador_streak(streak)
       return 1.0 if streak <= 0
 
@@ -66,8 +166,8 @@ module Arcade
       base = resultado[:gems].to_i
 
       if info[:tipo] == :aposta
-        # Apostas: o valor já vem líquido do cálculo do próprio jogo (ver regras abaixo);
-        # sem streak e sem limite, para não alterar o retorno esperado.
+        # Apostas: `gems` é o retorno bruto calculado pelas regras acima (a aposta já foi
+        # descontada em Banco#apostar!). Sem streak e sem limite, para não alterar o RTP.
         return Recompensa.new(jogo: info[:id], modo: modo, tipo: :aposta, pontos: pontos, vitoria: vitoria,
                               gems_base: base, multiplicador: 1.0, gems: base, limitado: false,
                               streak: streak, stats: stats)
