@@ -50,13 +50,20 @@ module Arcade
         def build_menu
           index = @menu&.index || 0
           items = Core::Registry.all.map do |g|
-            { label: g.info[:nome], value: [:jogo, g], hint: g.info[:descricao] }
+            { label: g.info[:nome], value: [:jogo, g], hint: descricao(g) }
           end
           items << { label: t(:sem_jogos), value: [:nada], enabled: false } if items.empty?
           items << { label: '─' * 20, value: [:nada], enabled: false }
           items << { label: t(:trocar_jogador), value: [:trocar], hint: t(:trocar_jogador_dica) }
           items << { label: t(:sair), value: [:sair], hint: t(:sair_dica) }
           @menu = Menu.new(items, index: index)
+        end
+
+        # Descrição traduzida (chave descricao_<id>) ou a do próprio jogo.
+        def descricao(game)
+          key = :"descricao_#{game.info[:id]}"
+          text = t(key)
+          text == key.to_s ? game.info[:descricao] : text
         end
 
         def draw_descricao(view)

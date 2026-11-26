@@ -38,6 +38,7 @@ module Arcade
         borda: [:borda, nil, []],
         selecionado: [:texto_sel, :fundo_sel, [:bold]],
         tecla: [:destaque, nil, []],
+        corpo: [:verde, nil, []],
         bloco_verde: [:texto_sel, :verde, [:bold]],
         bloco_amarelo: [:texto_sel, :amarelo, [:bold]],
         bloco_cinza: [:texto, :cinza, [:bold]]
