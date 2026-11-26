@@ -8,7 +8,7 @@ class FluxoTest < Minitest::Test
 
   # Jogo mínimo para exercitar a interface comum: Enter vence, 'x' perde.
   class JogoDeTeste < Arcade::Core::Game
-    info id: :jogo_de_teste, nome: 'Jogo de Teste', tipo: :habilidade, descricao: 'Só para testes.'
+    info id: :jogo_de_teste, nome: 'Jogo de Teste', tipo: :habilidade, ordem: 0, descricao: 'Só para testes.'
 
     def update(events)
       events.each do |e|
@@ -22,6 +22,8 @@ class FluxoTest < Minitest::Test
     def finished? = !@fim.nil?
     def result = { gems: 40, pontos: 12, stats: { vitoria: @fim == :vitoria } }
   end
+  # Subclasses de Game se registram ao serem definidas; aqui o registro só vale dentro de cada teste.
+  Arcade::Core::Registry.unregister(JogoDeTeste)
 
   def setup
     Arcade::Core::Registry.register(JogoDeTeste)
