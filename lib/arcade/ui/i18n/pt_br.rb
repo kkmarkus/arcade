@@ -166,6 +166,36 @@ Arcade::UI::I18n.registrar(
     vinte_e_um_vitoria_rotulo: 'Vitória',
     vinte_e_um_paga_empate: 'Empate devolve a aposta',
     vinte_e_um_dealer_para: 'Dealer para no %<n>d',
-    vinte_e_um_dobro_chance: 'Double or Nothing: %<pct>d%%'
+    vinte_e_um_dobro_chance: 'Double or Nothing: %<pct>d%%',
+
+    # Bum!
+    bum_tamanho: 'Escolha o tamanho do campo',
+    bum_pequeno: 'Pequeno · 9×9, 10 minas',
+    bum_medio: 'Médio · 16×16, 40 minas',
+    bum_grande: 'Grande · 30×16, 99 minas',
+    bum_titulo: 'Bum! · minas: %<minas>d · tempo: %<tempo>ds',
+    bum_abrir: 'abrir',
+    bum_bandeira: 'bandeira',
+    bum_venceu: 'Campo limpo em %<tempo>ds!',
+    bum_explodiu: 'BUM! Você pisou numa mina.',
+
+    # Forca
+    forca_titulo: 'Forca · vidas: %<vidas>d',
+    forca_categoria: 'Dica: %<categoria>s',
+    forca_erradas: 'Erradas: %<letras>s',
+    forca_chutar_letra: 'chutar letra',
+    forca_repetida: 'Você já tentou essa letra.',
+    forca_venceu: 'Acertou a palavra!',
+    forca_perdeu: 'O boneco foi completado. Fim de jogo.',
+
+    # Par Perfeito
+    par_perfeito_titulo: 'Par Perfeito · %<pontos>d pontos',
+    par_perfeito_sair: 'Sua pontuação atual (%<pontos>d) será registrada.',
+    par_perfeito_pontos: 'Pontos: %<pontos>d',
+    par_perfeito_maior: 'Maior peça: %<peca>d',
+    par_perfeito_recorde: 'Seu recorde: %<pontos>d',
+    par_perfeito_gems: '1 gem a cada %<n>d pontos',
+    par_perfeito_alvo: '★ Você chegou à peça 2048! Continue!',
+    par_perfeito_fim: 'Sem movimentos. Fim de jogo.'
   }
 )

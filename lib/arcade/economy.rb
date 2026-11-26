@@ -34,6 +34,22 @@ module Arcade
       pontos: { facil: 1, medio: 3, impossivel: 5 }.freeze
     }.freeze
 
+    # --- Bum! (minas) -------------------------------------------------------
+    # Vitória paga a base do tamanho; terminar abaixo do tempo de referência paga +50%.
+    # Pontos de ranking caem com o tempo: base * 100 / (segundos + 10).
+    BUM = {
+      gems: { pequeno: 15, medio: 40, grande: 90 }.freeze,
+      tempo_ref: { pequeno: 60, medio: 240, grande: 600 }.freeze,
+      pontos_base: { pequeno: 1_000, medio: 4_000, grande: 10_000 }.freeze
+    }.freeze
+
+    # --- Forca --------------------------------------------------------------
+    FORCA = { erros_max: 6, gems_base: 8, gems_por_vida: 3, pontos_por_vida: 100, pontos_por_letra: 10 }.freeze
+
+    # --- Par Perfeito (4x4) -------------------------------------------------
+    # 1 gem a cada 100 pontos; a peça-alvo conta como vitória.
+    PAR_PERFEITO = { pontos_por_gem: 100, peca_alvo: 2048, chance_quatro: Rational(1, 10) }.freeze
+
     # === Jogos de aposta ====================================================
     # O jogador paga a aposta antes (Banco#apostar!) e recebe o RETORNO bruto no fim.
     # RTP = retorno médio / aposta. Provado em test/economy/rtp_test.rb (1.000.000 de rodadas).
@@ -100,6 +116,27 @@ module Arcade
       tabela = desfecho == :vitoria ? VELHA[:vitoria] : VELHA[:empate]
       pontos = desfecho == :vitoria ? VELHA[:pontos].fetch(dificuldade) * 2 : VELHA[:pontos].fetch(dificuldade)
       { gems: tabela.fetch(dificuldade), pontos: pontos, vitoria: desfecho == :vitoria }
+    end
+
+    def premio_bum(tamanho, segundos, venceu:)
+      return { gems: 0, pontos: 0, vitoria: false } unless venceu
+
+      base = BUM[:gems].fetch(tamanho)
+      gems = segundos <= BUM[:tempo_ref].fetch(tamanho) ? base + (base / 2) : base
+      { gems: gems, pontos: BUM[:pontos_base].fetch(tamanho) * 100 / (segundos.to_i + 10), vitoria: true }
+    end
+
+    def premio_forca(erros:, letras:, venceu:)
+      return { gems: 0, pontos: 0, vitoria: false } unless venceu
+
+      vidas = FORCA[:erros_max] - erros
+      { gems: FORCA[:gems_base] + (vidas * FORCA[:gems_por_vida]),
+        pontos: (vidas * FORCA[:pontos_por_vida]) + (letras * FORCA[:pontos_por_letra]), vitoria: true }
+    end
+
+    def premio_par_perfeito(pontuacao, maior_peca)
+      { gems: pontuacao / PAR_PERFEITO[:pontos_por_gem], pontos: pontuacao,
+        vitoria: maior_peca >= PAR_PERFEITO[:peca_alvo] }
     end
 
     # Sorteia os três símbolos do Caça-Níquel pelos pesos.

@@ -163,6 +163,39 @@ Arcade::UI::I18n.registrar(
     vinte_e_um_dealer_para: 'Dealer stands on %<n>d',
     vinte_e_um_dobro_chance: 'Double or Nothing: %<pct>d%%',
     descricao_vinte_e_um: 'Get closer to 21 than the dealer without going over. 52-card deck, ' \
-                          'Ace is 1 or 11, dealer stands on 17. Won? Risk it all on Double or Nothing.'
+                          'Ace is 1 or 11, dealer stands on 17. Won? Risk it all on Double or Nothing.',
+
+    bum_tamanho: 'Choose the field size',
+    bum_pequeno: 'Small · 9×9, 10 mines',
+    bum_medio: 'Medium · 16×16, 40 mines',
+    bum_grande: 'Large · 30×16, 99 mines',
+    bum_titulo: 'Bum! · mines: %<minas>d · time: %<tempo>ds',
+    bum_abrir: 'open',
+    bum_bandeira: 'flag',
+    bum_venceu: 'Field cleared in %<tempo>ds!',
+    bum_explodiu: 'BOOM! You stepped on a mine.',
+    descricao_bum: 'Open every cell without stepping on a mine. Numbers count the neighboring mines. ' \
+                   'The first cell is always safe. Faster means more points.',
+
+    forca_titulo: 'Hangman · lives: %<vidas>d',
+    forca_categoria: 'Hint: %<categoria>s',
+    forca_erradas: 'Wrong: %<letras>s',
+    forca_chutar_letra: 'guess a letter',
+    forca_repetida: 'You already tried that letter.',
+    forca_venceu: 'You got the word!',
+    forca_perdeu: 'The drawing is complete. Game over.',
+    descricao_forca: 'Find the Portuguese word letter by letter. The category is the hint. ' \
+                     'Six mistakes complete the drawing. Accents do not matter.',
+
+    par_perfeito_titulo: 'Par Perfeito · %<pontos>d points',
+    par_perfeito_sair: 'Your current score (%<pontos>d) will be recorded.',
+    par_perfeito_pontos: 'Score: %<pontos>d',
+    par_perfeito_maior: 'Biggest tile: %<peca>d',
+    par_perfeito_recorde: 'Your best: %<pontos>d',
+    par_perfeito_gems: '1 gem every %<n>d points',
+    par_perfeito_alvo: '★ You reached the 2048 tile! Keep going!',
+    par_perfeito_fim: 'No moves left. Game over.',
+    descricao_par_perfeito: 'Slide the tiles with the arrows: two equal tiles merge into one worth double. ' \
+                            'Reach the 2048 tile and set a high score. Leaving keeps your score.'
   }
 )
