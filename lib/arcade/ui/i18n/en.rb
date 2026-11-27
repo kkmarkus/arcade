@@ -196,6 +196,47 @@ Arcade::UI::I18n.registrar(
     par_perfeito_alvo: '★ You reached the 2048 tile! Keep going!',
     par_perfeito_fim: 'No moves left. Game over.',
     descricao_par_perfeito: 'Slide the tiles with the arrows: two equal tiles merge into one worth double. ' \
-                            'Reach the 2048 tile and set a high score. Leaving keeps your score.'
+                            'Reach the 2048 tile and set a high score. Leaving keeps your score.',
+
+    perfil: 'Profile',
+    perfil_dica: 'Your balance, win streak and stats for every game.',
+    perfil_resumo: '💎 %<gems>d gems · win streak: %<streak>d (bonus x%<mult>s)',
+    perfil_desde: 'Playing since %<data>s · skill gems today: %<hoje>d of %<limite>d',
+    perfil_total: 'Total games: %<partidas>d · in betting games, "Gems" is the net result.',
+    col_jogo: 'Game',
+    col_partidas: 'Played',
+    col_vitorias: 'Wins',
+    col_recorde: 'Best',
+    col_gems: 'Gems',
+
+    ranking: 'Ranking',
+    ranking_dica: 'Top 10 for each game. 2-player games do not count.',
+    ranking_vazio: 'Nobody has scored in this game yet. Be the first!',
+    ranking_trocar_aba: 'switch game',
+    ranking_legenda: 'Best result of each player.',
+    ranking_legenda_aposta: 'Biggest profit in a single round.',
+    col_posicao: '#',
+    col_jogador: 'Player',
+    col_pontos: 'Score',
+    col_data: 'Date',
+
+    configuracoes: 'Settings',
+    configuracoes_dica: 'Snake speed, colors, sound and language.',
+    config_velocidade: 'Snake speed',
+    config_lenta: 'Slow',
+    config_normal: 'Normal',
+    config_rapida: 'Fast',
+    config_cores: 'Colors',
+    config_auto: 'Automatic',
+    config_truecolor: 'Truecolor',
+    config_16cores: '16 colors',
+    config_sem_cores: 'No colors',
+    config_som: 'Sound (beep)',
+    config_ligado: 'On',
+    config_desligado: 'Off',
+    config_idioma: 'Language',
+    config_trocar: 'change value',
+    config_dica: 'Changes apply right away and are saved.',
+    config_no_color: 'NO_COLOR is set: colors stay off regardless.'
   }
 )

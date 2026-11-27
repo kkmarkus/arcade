@@ -196,6 +196,50 @@ Arcade::UI::I18n.registrar(
     par_perfeito_recorde: 'Seu recorde: %<pontos>d',
     par_perfeito_gems: '1 gem a cada %<n>d pontos',
     par_perfeito_alvo: '★ Você chegou à peça 2048! Continue!',
-    par_perfeito_fim: 'Sem movimentos. Fim de jogo.'
+    par_perfeito_fim: 'Sem movimentos. Fim de jogo.',
+
+    # Perfil
+    perfil: 'Perfil',
+    perfil_dica: 'Seu saldo, vitórias seguidas e as estatísticas de cada jogo.',
+    perfil_resumo: '💎 %<gems>d gems · vitórias seguidas: %<streak>d (bônus x%<mult>s)',
+    perfil_desde: 'Jogando desde %<data>s · gems de habilidade hoje: %<hoje>d de %<limite>d',
+    perfil_total: 'Total de partidas: %<partidas>d · nos jogos de aposta, "Gems" é o saldo líquido.',
+    col_jogo: 'Jogo',
+    col_partidas: 'Partidas',
+    col_vitorias: 'Vitórias',
+    col_recorde: 'Recorde',
+    col_gems: 'Gems',
+
+    # Ranking
+    ranking: 'Ranking',
+    ranking_dica: 'Os 10 melhores de cada jogo. Partidas de 2 jogadores não entram.',
+    ranking_vazio: 'Ninguém pontuou neste jogo ainda. Que tal ser o primeiro?',
+    ranking_trocar_aba: 'trocar de jogo',
+    ranking_legenda: 'Melhor resultado de cada jogador.',
+    ranking_legenda_aposta: 'Maior lucro numa única rodada.',
+    col_posicao: '#',
+    col_jogador: 'Jogador',
+    col_pontos: 'Pontos',
+    col_data: 'Data',
+
+    # Configurações
+    configuracoes: 'Configurações',
+    configuracoes_dica: 'Velocidade da Cobrinha, cores, som e idioma.',
+    config_velocidade: 'Velocidade da Cobrinha',
+    config_lenta: 'Lenta',
+    config_normal: 'Normal',
+    config_rapida: 'Rápida',
+    config_cores: 'Cores',
+    config_auto: 'Automático',
+    config_truecolor: 'Truecolor',
+    config_16cores: '16 cores',
+    config_sem_cores: 'Sem cores',
+    config_som: 'Som (bipe)',
+    config_ligado: 'Ligado',
+    config_desligado: 'Desligado',
+    config_idioma: 'Idioma',
+    config_trocar: 'trocar valor',
+    config_dica: 'As mudanças valem na hora e ficam salvas.',
+    config_no_color: 'NO_COLOR está definido: as cores ficam desligadas de qualquer jeito.'
   }
 )

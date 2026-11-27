@@ -35,7 +35,10 @@ module Arcade
         widths ||= headers.each_index.map do |i|
           ([headers[i]] + rows.map { |r| r[i].to_s }).map { |s| Text.width(s) }.max
         end
-        line = headers.each_with_index.map { |h, i| Text.ljust(h, widths[i]) }.join('  ')
+        numerica = ->(i) { rows.first && rows.first[i].is_a?(Numeric) }
+        line = headers.each_with_index.map do |h, i|
+          numerica.call(i) ? Text.rjust(h, widths[i]) : Text.ljust(h, widths[i])
+        end.join('  ')
         c.write(x, y, line, theme[:titulo])
         c.write(x, y + 1, '─' * Text.width(line), theme[:borda])
         rows.each_with_index do |row, r|

@@ -3,6 +3,9 @@
 require_relative 'base'
 require_relative 'dialogs'
 require_relative 'partida'
+require_relative 'perfil'
+require_relative 'ranking'
+require_relative 'configuracoes'
 require_relative '../../core/game'
 
 module Arcade
@@ -54,6 +57,9 @@ module Arcade
           end
           items << { label: t(:sem_jogos), value: [:nada], enabled: false } if items.empty?
           items << { label: '─' * 20, value: [:nada], enabled: false }
+          items << { label: t(:perfil), value: [:perfil], hint: t(:perfil_dica) }
+          items << { label: t(:ranking), value: [:ranking], hint: t(:ranking_dica) }
+          items << { label: t(:configuracoes), value: [:configuracoes], hint: t(:configuracoes_dica) }
           items << { label: t(:trocar_jogador), value: [:trocar], hint: t(:trocar_jogador_dica) }
           items << { label: t(:sair), value: [:sair], hint: t(:sair_dica) }
           @menu = Menu.new(items, index: index)
@@ -86,6 +92,9 @@ module Arcade
           kind, game = value
           case kind
           when :jogo then push(Partida.preparar(ctx, game))
+          when :perfil then push(Perfil.new(ctx))
+          when :ranking then push(Ranking.new(ctx))
+          when :configuracoes then push(Configuracoes.new(ctx))
           when :trocar then trocar_jogador
           when :sair then manager.clear
           end
