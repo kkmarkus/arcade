@@ -1,0 +1,5 @@
+# Sempre LF no repositório e no checkout (inclusive no Windows), para o rubocop
+# e para os testes que comparam texto se comportarem igual em todo sistema.
+* text=auto eol=lf
+*.rb text eol=lf
+*.txt text eol=lf

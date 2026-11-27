@@ -38,3 +38,7 @@ Metrics/BlockLength:
     - '*.gemspec'
 Layout/LineLength:
   Max: 120
+
+# O repositório usa LF em todo sistema (ver .gitattributes).
+Layout/EndOfLine:
+  EnforcedStyle: lf
