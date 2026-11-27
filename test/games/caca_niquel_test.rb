@@ -43,7 +43,7 @@ class CacaNiquelJogoTest < Minitest::Test
       jogo.update(keys(:right, :enter)) # aposta 50 e gira
       assert_equal :girando, jogo.estado
       esperado = Arcade::Economy.caca_niquel_retorno(jogo.rolos, 50)
-      assert_equal antes - 50 + esperado, Arcade::Store::Banco.abrir(dir).perfil('ana').gems, 'gravado já no giro'
+      assert_equal antes - 50 + esperado, abrir_banco(dir).perfil('ana').gems, 'gravado já no giro'
       assert_equal 1, sessao.rodadas
       200.times { jogo.update([]) }
       assert_equal :pronto, jogo.estado

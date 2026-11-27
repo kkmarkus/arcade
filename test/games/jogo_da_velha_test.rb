@@ -83,7 +83,7 @@ end
 
 class JogoDaVelhaTelaTest < Minitest::Test
   def entrar(dir)
-    Arcade::Store::Banco.abrir(dir).criar_perfil('Ana')
+    abrir_banco(dir).criar_perfil('Ana')
     ctx = build_ctx(dir)
     app = build_app(ctx)
     app.manager.push(Arcade::UI::Screens::Login.new(ctx))
@@ -115,7 +115,7 @@ class JogoDaVelhaTelaTest < Minitest::Test
       press(app, :enter) # continuar
       press(app, :enter, ticks: 60)
       assert_match(/Vitória|Fim de jogo/, screen(app))
-      stats = Arcade::Store::Banco.abrir(dir).perfil('ana').stats(:jogo_da_velha)
+      stats = abrir_banco(dir).perfil('ana').stats(:jogo_da_velha)
       assert_equal 1, stats['partidas']
     end
   end

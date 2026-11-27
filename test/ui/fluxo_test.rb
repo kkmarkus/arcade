@@ -54,13 +54,13 @@ class FluxoTest < Minitest::Test
       assert_includes screen(app), 'Jogo de Teste'
       assert_includes screen(app), "💎 #{Arcade::Economy::GEMS_INICIAIS}"
       assert_equal 'ze', ctx.perfil.id
-      assert Arcade::Store::Banco.abrir(dir).perfil('ze'), 'perfil gravado em disco'
+      assert abrir_banco(dir).perfil('ze'), 'perfil gravado em disco'
     end
   end
 
   def test_pin_errado_bloqueia_e_certo_entra
     with_tmpdir do |dir|
-      Arcade::Store::Banco.abrir(dir).criar_perfil('Ana', pin: '4321')
+      abrir_banco(dir).criar_perfil('Ana', pin: '4321')
       _ctx, app = iniciar(dir)
       assert_includes screen(app), 'Ana 🔒'
       press(app, :enter)
@@ -86,7 +86,7 @@ class FluxoTest < Minitest::Test
 
   def test_partida_completa_grava_e_mostra_recompensa_calculada_uma_vez
     with_tmpdir do |dir|
-      Arcade::Store::Banco.abrir(dir).criar_perfil('Ana')
+      abrir_banco(dir).criar_perfil('Ana')
       ctx, app = iniciar(dir)
       press(app, :enter) # entra como Ana
       press(app, :enter) # escolhe Jogo de Teste
@@ -105,14 +105,14 @@ class FluxoTest < Minitest::Test
       assert_includes tela, '★ Vitória! ★'
       assert_includes tela, '💎 +40'
       assert_includes tela, '#1 no ranking'
-      assert_equal Arcade::Economy::GEMS_INICIAIS + 40, Arcade::Store::Banco.abrir(dir).perfil('ana').gems
+      assert_equal Arcade::Economy::GEMS_INICIAIS + 40, abrir_banco(dir).perfil('ana').gems
       assert_equal 1, ctx.perfil_atual.streak
     end
   end
 
   def test_esc_no_jogo_pede_confirmacao_e_conta_derrota
     with_tmpdir do |dir|
-      Arcade::Store::Banco.abrir(dir).criar_perfil('Ana')
+      abrir_banco(dir).criar_perfil('Ana')
       _ctx, app = iniciar(dir)
       press(app, :enter)
       press(app, :enter)
@@ -121,7 +121,7 @@ class FluxoTest < Minitest::Test
       press(app, :down, :enter) # "Sim"
       press(app, :enter, ticks: 60)
       assert_includes screen(app), 'Fim de jogo'
-      stats = Arcade::Store::Banco.abrir(dir).perfil('ana').stats(:jogo_de_teste)
+      stats = abrir_banco(dir).perfil('ana').stats(:jogo_de_teste)
       assert_equal 1, stats['partidas']
       assert_equal 0, stats['gems']
     end
@@ -140,7 +140,7 @@ class FluxoTest < Minitest::Test
 
   def test_aviso_de_arquivo_corrompido_aparece
     with_tmpdir do |dir|
-      b = Arcade::Store::Banco.abrir(dir)
+      b = abrir_banco(dir)
       b.criar_perfil('Ana')
       b.criar_perfil('Bia') # .bak agora tem Ana
       File.write(File.join(dir, 'arcade.json'), '{quebrado')

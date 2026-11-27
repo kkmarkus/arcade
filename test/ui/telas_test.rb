@@ -67,7 +67,7 @@ class TelasTest < Minitest::Test
       cena = Screens::Configuracoes.new(ctx, env: {})
       abrir(app, cena)
       press(app, :right) # velocidade: normal -> rápida
-      assert_equal 'rapida', Arcade::Store::Banco.abrir(dir).config['velocidade']
+      assert_equal 'rapida', abrir_banco(dir).config['velocidade']
       jogo = Arcade::Games::Cobrinha::Jogo.new(ctx: ctx, rng: Random.new(1))
       assert_equal Arcade::Games::Cobrinha::Regras::VELOCIDADES['rapida'], jogo.regras.ticks_por_passo
 
@@ -81,7 +81,7 @@ class TelasTest < Minitest::Test
       assert_empty ctx.drain_sons, 'sem som, nenhum \a'
 
       press(app, :down, :right) # idioma: en
-      assert_equal 'en', Arcade::Store::Banco.abrir(dir).config['idioma']
+      assert_equal 'en', abrir_banco(dir).config['idioma']
       assert_includes screen(app), 'Settings'
       assert_includes screen(app), 'Snake speed'
     end

@@ -115,7 +115,7 @@ end
 class QuinaJogoTest < Minitest::Test
   def test_partida_vencida_pela_tela
     with_tmpdir do |dir|
-      Arcade::Store::Banco.abrir(dir).criar_perfil('Ana')
+      abrir_banco(dir).criar_perfil('Ana')
       ctx = build_ctx(dir)
       app = build_app(ctx)
       app.manager.push(Arcade::UI::Screens::Login.new(ctx))
@@ -136,7 +136,7 @@ class QuinaJogoTest < Minitest::Test
       press(app, :enter, ticks: 60)
       assert_includes screen(app), '★ Vitória! ★'
       gems = Arcade::Economy::QUINA[:gems][1]
-      assert_equal Arcade::Economy::GEMS_INICIAIS + gems, Arcade::Store::Banco.abrir(dir).perfil('ana').gems
+      assert_equal Arcade::Economy::GEMS_INICIAIS + gems, abrir_banco(dir).perfil('ana').gems
     end
   end
 end

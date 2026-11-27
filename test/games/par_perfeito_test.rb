@@ -78,7 +78,7 @@ end
 class ParPerfeitoJogoTest < Minitest::Test
   def test_sair_no_meio_guarda_a_pontuacao_no_ranking
     with_tmpdir do |dir|
-      Arcade::Store::Banco.abrir(dir).criar_perfil('Ana')
+      abrir_banco(dir).criar_perfil('Ana')
       ctx = build_ctx(dir)
       app = build_app(ctx)
       app.manager.push(Arcade::UI::Screens::Login.new(ctx))

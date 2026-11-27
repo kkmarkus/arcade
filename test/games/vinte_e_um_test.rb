@@ -116,7 +116,7 @@ class VinteEUmJogoTest < Minitest::Test
     [ctx, sessao, jogo]
   end
 
-  def gems(dir) = Arcade::Store::Banco.abrir(dir).perfil('ana').gems
+  def gems(dir) = abrir_banco(dir).perfil('ana').gems
 
   def test_aposta_e_descontada_ao_dar_as_cartas
     with_tmpdir do |dir|

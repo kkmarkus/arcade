@@ -38,7 +38,13 @@ module TestHelpers
     def bell = nil
   end
 
-  def build_ctx(dir, hoje: Date.new(2026, 11, 26), seed: 42)
+  # Data fixa para todos os testes: nada pode depender do relógio nem do fuso horário
+  # (o CI roda em UTC, que pode já estar no dia seguinte).
+  HOJE = Date.new(2026, 11, 26)
+
+  def abrir_banco(dir, hoje: HOJE) = Arcade::Store::Banco.abrir(dir, hoje: -> { hoje })
+
+  def build_ctx(dir, hoje: HOJE, seed: 42)
     banco = Arcade::Store::Banco.abrir(dir, hoje: -> { hoje })
     Arcade::Core::Context.new(
       banco: banco,

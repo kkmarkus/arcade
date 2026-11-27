@@ -92,7 +92,7 @@ end
 class BumJogoTest < Minitest::Test
   def test_escolhe_tamanho_e_cronometro_so_comeca_na_primeira_jogada
     with_tmpdir do |dir|
-      Arcade::Store::Banco.abrir(dir).criar_perfil('Ana')
+      abrir_banco(dir).criar_perfil('Ana')
       ctx = build_ctx(dir)
       app = build_app(ctx)
       app.manager.push(Arcade::UI::Screens::Login.new(ctx))
