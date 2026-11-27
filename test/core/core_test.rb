@@ -122,59 +122,73 @@ class TerminalTest < Minitest::Test
 end
 
 class InputTest < Minitest::Test
+  # IO falso que imita read_nonblock: cada chamada devolve o próximo pedaço "chegado".
+  # Não usa IO.pipe, que não tem leitura não bloqueante no Windows.
+  class FakeIO
+    def initialize = @chegadas = []
+    def chega(dados) = @chegadas << dados.b
+
+    def read_nonblock(_max, exception: true)
+      return @chegadas.shift unless @chegadas.empty?
+      raise IO::WaitReadable unless exception == false
+
+      :wait_readable
+    end
+  end
+
+  def novo_input
+    io = FakeIO.new
+    [io, Arcade::Core::Input.new(io: io, threaded: false)]
+  end
+
   def test_le_sem_bloquear_e_acumula_fila
-    r, w = IO.pipe
-    input = Arcade::Core::Input.new(io: r, threaded: false)
+    io, input = novo_input
     assert_empty input.poll
-    w.write("\e[Aab")
-    w.flush
+    io.chega("\e[Aab")
     assert_equal %w[up a b], input.poll.map(&:to_s)
     assert_empty input.poll
-  ensure
-    r&.close
-    w&.close
+  end
+
+  def test_varios_pacotes_entre_dois_frames_viram_uma_fila
+    io, input = novo_input
+    io.chega('a')
+    io.chega("\e[B")
+    io.chega('c')
+    assert_equal %w[a down c], input.poll.map(&:to_s)
   end
 
   def test_seta_partida_entre_duas_leituras
-    r, w = IO.pipe
-    input = Arcade::Core::Input.new(io: r, threaded: false)
-    w.write("\e")
-    w.flush
+    io, input = novo_input
+    io.chega("\e")
     assert_empty input.poll, 'ainda pode ser o começo de uma seta'
-    w.write('[B')
-    w.flush
+    io.chega('[B')
     assert_equal %w[down], input.poll.map(&:to_s)
-    w.write("x\e[1;")
-    w.flush
+    io.chega("x\e[1;")
     assert_equal %w[x], input.poll.map(&:to_s)
-    w.write('5A')
-    w.flush
+    io.chega('5A')
     assert_empty input.poll, 'CSI com modificador desconhecido é descartado inteiro'
-  ensure
-    r&.close
-    w&.close
   end
 
   def test_esc_sozinho_sai_na_leitura_seguinte
-    r, w = IO.pipe
-    input = Arcade::Core::Input.new(io: r, threaded: false)
-    w.write("\e")
-    w.flush
+    io, input = novo_input
+    io.chega("\e")
     assert_empty input.poll
     assert_equal %w[esc], input.poll.map(&:to_s)
-  ensure
-    r&.close
-    w&.close
+  end
+
+  # Console falso para o modo Windows: getch bloqueia até chegar uma tecla.
+  class FakeConsole
+    def initialize = @fila = Thread::Queue.new
+    def chega(tecla) = @fila << tecla
+    def getch = @fila.pop
   end
 
   def test_modo_thread_usado_no_windows
-    r, w = IO.pipe
-    def r.getch = getc
-    input = Arcade::Core::Input.new(io: r, threaded: true)
-    w.write('x')
-    w.flush
+    console = FakeConsole.new
+    input = Arcade::Core::Input.new(io: console, threaded: true)
+    console.chega('x')
     events = []
-    20.times do
+    50.times do
       events.concat(input.poll)
       break unless events.empty?
 
@@ -183,8 +197,6 @@ class InputTest < Minitest::Test
     assert_equal %w[x], events.map(&:to_s)
   ensure
     input&.close
-    r&.close
-    w&.close
   end
 end
 
